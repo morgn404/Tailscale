@@ -12,13 +12,13 @@ import (
 
 	"connectrpc.com/connect"
 
-	v1 "github.com/k4ran909/whalescale/gen/whalescale/v1"
-	"github.com/k4ran909/whalescale/gen/whalescale/v1/whalescalev1connect"
-	"github.com/k4ran909/whalescale/internal/clientstate"
-	"github.com/k4ran909/whalescale/internal/key"
-	"github.com/k4ran909/whalescale/internal/nodeauth"
-	"github.com/k4ran909/whalescale/internal/store"
-	"github.com/k4ran909/whalescale/internal/store/storetest"
+	v1 "github.com/morgn404/Tailscale/gen/whalescale/v1"
+	"github.com/morgn404/Tailscale/gen/whalescale/v1/whalescalev1connect"
+	"github.com/morgn404/Tailscale/internal/clientstate"
+	"github.com/morgn404/Tailscale/internal/key"
+	"github.com/morgn404/Tailscale/internal/nodeauth"
+	"github.com/morgn404/Tailscale/internal/store"
+	"github.com/morgn404/Tailscale/internal/store/storetest"
 )
 
 // Once a node signs a request with its machine key, its bearer token is

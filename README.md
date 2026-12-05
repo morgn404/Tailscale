@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/k4ran909/WhaleScale/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/k4ran909/WhaleScale?label=release&color=1F2EA5"></a>
+  <a href="https://github.com/morgn404/Tailscale/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/morgn404/Tailscale?label=release&color=1F2EA5"></a>
   <a href="https://ci.fluxnat.dev/repos/1"><img alt="CI" src="https://ci.fluxnat.dev/api/badges/1/status.svg"></a>
   <img alt="Go" src="https://img.shields.io/badge/go-1.27-6989FA">
   <img alt="Platforms" src="https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20macOS-6989FA">
@@ -22,7 +22,7 @@
 <p align="center">
   <a href="docs/getting-started.md">Getting started</a> ·
   <a href="docs/README.md">Documentation</a> ·
-  <a href="https://github.com/k4ran909/WhaleScale/releases/latest">Download</a> ·
+  <a href="https://github.com/morgn404/Tailscale/releases/latest">Download</a> ·
   <a href="plan.md">Roadmap</a>
 </p>
 
@@ -47,7 +47,7 @@ Whalescale connects your computers, servers and phones into one private network,
 **1. Run the server.** On a Linux machine whose domain points at it:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/k4ran909/WhaleScale/main/deploy/install.sh | sh -s -- --server --domain ws.example.com
+curl -fsSL https://raw.githubusercontent.com/morgn404/Tailscale/main/deploy/install.sh | sh -s -- --server --domain ws.example.com
 ```
 
 It prints a setup code. Open `https://ws.example.com` and create your admin account with it.
@@ -56,10 +56,10 @@ It prints a setup code. Open `https://ws.example.com` and create your admin acco
 
 | Device | Install |
 |---|---|
-| Windows | [`whalescale-setup-windows-amd64.exe`](https://github.com/k4ran909/WhaleScale/releases/latest), then paste the join code |
-| macOS, Linux | `curl -fsSL https://raw.githubusercontent.com/k4ran909/WhaleScale/main/deploy/install.sh \| sh -s -- --join <code>` |
+| Windows | [`whalescale-setup-windows-amd64.exe`](https://github.com/morgn404/Tailscale/releases/latest), then paste the join code |
+| macOS, Linux | `curl -fsSL https://raw.githubusercontent.com/morgn404/Tailscale/main/deploy/install.sh \| sh -s -- --join <code>` |
 | Debian, Ubuntu, Fedora, RHEL | or the [`.deb` and `.rpm` packages](docs/guides/devices.md#linux-packages), then `sudo ws login <code>` |
-| Android | [`whalescale-android.apk`](https://github.com/k4ran909/WhaleScale/releases/latest/download/whalescale-android.apk), then scan the QR code from **Add device → Android** ([guide](docs/guides/android.md)) |
+| Android | [`whalescale-android.apk`](https://github.com/morgn404/Tailscale/releases/latest/download/whalescale-android.apk), then scan the QR code from **Add device → Android** ([guide](docs/guides/android.md)) |
 
 **3. Connect.** `ping laptop.whale.internal`
 

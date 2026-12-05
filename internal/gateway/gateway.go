@@ -30,8 +30,8 @@ import (
 	"github.com/coder/websocket"
 	"github.com/hashicorp/yamux"
 
-	"github.com/k4ran909/whalescale/internal/nodeauth"
-	"github.com/k4ran909/whalescale/internal/store"
+	"github.com/morgn404/Tailscale/internal/nodeauth"
+	"github.com/morgn404/Tailscale/internal/store"
 )
 
 // streamMagic starts every stream's header line: "WSGW1 <name>\n".

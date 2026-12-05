@@ -6,9 +6,9 @@ import (
 	"encoding/hex"
 	"time"
 
-	"github.com/k4ran909/whalescale/internal/control"
-	"github.com/k4ran909/whalescale/internal/policy"
-	"github.com/k4ran909/whalescale/internal/store"
+	"github.com/morgn404/Tailscale/internal/control"
+	"github.com/morgn404/Tailscale/internal/policy"
+	"github.com/morgn404/Tailscale/internal/store"
 )
 
 // Several servers can share one database (an SQLite file on one host, for

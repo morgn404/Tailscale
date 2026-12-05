@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/k4ran909/whalescale/internal/disco"
-	"github.com/k4ran909/whalescale/internal/key"
+	"github.com/morgn404/Tailscale/internal/disco"
+	"github.com/morgn404/Tailscale/internal/key"
 )
 
 // pair connects two managers through a network that drops a share of

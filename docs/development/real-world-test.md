@@ -26,7 +26,7 @@ Start a timer: this step is Phase 2's "replace Headscale in 15 minutes" goal.
 **Option A, Docker** (needs Docker on the VPS):
 
 ```bash
-git clone https://github.com/k4ran909/WhaleScale && cd WhaleScale/deploy
+git clone https://github.com/morgn404/Tailscale && cd Tailscale/deploy
 echo "WS_DOMAIN=ws.example.com" > .env
 docker compose up -d --build
 docker compose exec whalescale whalescale users create karan

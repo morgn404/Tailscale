@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/k4ran909/whalescale/internal/server"
+	"github.com/morgn404/Tailscale/internal/server"
 )
 
 // wgPeerConfig returns the UAPI lines for one peer from e's WireGuard device.

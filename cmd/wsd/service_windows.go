@@ -14,8 +14,8 @@ import (
 	"golang.org/x/sys/windows/svc"
 	"golang.org/x/sys/windows/svc/mgr"
 
-	"github.com/k4ran909/whalescale/internal/clientstate"
-	"github.com/k4ran909/whalescale/internal/osnet"
+	"github.com/morgn404/Tailscale/internal/clientstate"
+	"github.com/morgn404/Tailscale/internal/osnet"
 )
 
 const serviceName = "Whalescale"

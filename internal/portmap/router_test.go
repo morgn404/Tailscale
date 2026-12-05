@@ -5,7 +5,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/k4ran909/whalescale/internal/osnet"
+	"github.com/morgn404/Tailscale/internal/osnet"
 )
 
 // TestProbeRealRouter asks this machine's router what it supports. It only

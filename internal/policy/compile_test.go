@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/k4ran909/whalescale/internal/israce"
+	"github.com/morgn404/Tailscale/internal/israce"
 )
 
 func TestAggregate(t *testing.T) {

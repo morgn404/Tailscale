@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/k4ran909/whalescale/internal/policy"
+	"github.com/morgn404/Tailscale/internal/policy"
 )
 
 func BenchmarkSnapshotPolicyChange10k(b *testing.B) {

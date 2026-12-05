@@ -17,8 +17,8 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
-	v1 "github.com/k4ran909/whalescale/gen/whalescale/v1"
-	"github.com/k4ran909/whalescale/gen/whalescale/v1/whalescalev1connect"
+	v1 "github.com/morgn404/Tailscale/gen/whalescale/v1"
+	"github.com/morgn404/Tailscale/gen/whalescale/v1/whalescalev1connect"
 )
 
 // New returns the provider factory.

@@ -3,7 +3,7 @@ package control
 import (
 	"context"
 	"fmt"
-	"github.com/k4ran909/whalescale/internal/store/storetest"
+	"github.com/morgn404/Tailscale/internal/store/storetest"
 	"io"
 	"log/slog"
 	"math/rand"
@@ -12,10 +12,10 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
-	v1 "github.com/k4ran909/whalescale/gen/whalescale/v1"
-	"github.com/k4ran909/whalescale/internal/netmap"
-	"github.com/k4ran909/whalescale/internal/policy"
-	"github.com/k4ran909/whalescale/internal/store"
+	v1 "github.com/morgn404/Tailscale/gen/whalescale/v1"
+	"github.com/morgn404/Tailscale/internal/netmap"
+	"github.com/morgn404/Tailscale/internal/policy"
+	"github.com/morgn404/Tailscale/internal/store"
 )
 
 func newTestService(t testing.TB, cfg Config) (*Service, *store.Store) {

@@ -5,7 +5,7 @@ import (
 	"crypto/hmac"
 	"crypto/sha256"
 	"encoding/hex"
-	"github.com/k4ran909/whalescale/internal/store/storetest"
+	"github.com/morgn404/Tailscale/internal/store/storetest"
 	"io"
 	"log/slog"
 	"net/http"
@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/k4ran909/whalescale/internal/store"
+	"github.com/morgn404/Tailscale/internal/store"
 )
 
 // fakeRepo serves a policy file like a Git host's raw URL, with ETags.

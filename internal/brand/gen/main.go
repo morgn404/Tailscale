@@ -13,7 +13,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/k4ran909/whalescale/internal/brand"
+	"github.com/morgn404/Tailscale/internal/brand"
 )
 
 func main() {

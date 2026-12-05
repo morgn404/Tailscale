@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/k4ran909/whalescale/internal/joincode"
+	"github.com/morgn404/Tailscale/internal/joincode"
 )
 
 // Each command must get its own arguments: a dispatcher that drops or

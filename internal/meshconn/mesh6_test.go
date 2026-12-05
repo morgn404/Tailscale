@@ -6,7 +6,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/k4ran909/whalescale/internal/key"
+	"github.com/morgn404/Tailscale/internal/key"
 )
 
 // TestMeshPrefix6: the mesh's IPv6 range is never advertised or used as a

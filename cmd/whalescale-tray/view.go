@@ -13,7 +13,7 @@ import (
 	"sort"
 	"time"
 
-	"github.com/k4ran909/whalescale/internal/clientstate"
+	"github.com/morgn404/Tailscale/internal/clientstate"
 )
 
 // staleAfter: wsd rewrites its status every 2 s, so an older one means it

@@ -19,10 +19,10 @@ import (
 	"github.com/go-webauthn/webauthn/webauthn"
 	"golang.org/x/oauth2"
 
-	"github.com/k4ran909/whalescale/internal/control"
-	"github.com/k4ran909/whalescale/internal/passwd"
-	"github.com/k4ran909/whalescale/internal/store"
-	"github.com/k4ran909/whalescale/internal/totp"
+	"github.com/morgn404/Tailscale/internal/control"
+	"github.com/morgn404/Tailscale/internal/passwd"
+	"github.com/morgn404/Tailscale/internal/store"
+	"github.com/morgn404/Tailscale/internal/totp"
 )
 
 const sessionTTL = 12 * time.Hour

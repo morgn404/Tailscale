@@ -14,9 +14,9 @@ import (
 	"google.golang.org/protobuf/encoding/protowire"
 	"google.golang.org/protobuf/proto"
 
-	v1 "github.com/k4ran909/whalescale/gen/whalescale/v1"
-	"github.com/k4ran909/whalescale/internal/policy"
-	"github.com/k4ran909/whalescale/internal/store"
+	v1 "github.com/morgn404/Tailscale/gen/whalescale/v1"
+	"github.com/morgn404/Tailscale/internal/policy"
+	"github.com/morgn404/Tailscale/internal/store"
 )
 
 // snapshot is the whole network at one map version. It is built once per

@@ -28,8 +28,8 @@ trap 'rm -rf "$work"' EXIT
 SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH:-$(git log -1 --format=%ct 2>/dev/null || date +%s)}
 export SOURCE_DATE_EPOCH
 
-maintainer="k4ran909 <k4ran909@users.noreply.github.com>"
-homepage="https://github.com/k4ran909/WhaleScale"
+maintainer="morgn404 <morgn404@users.noreply.github.com>"
+homepage="https://github.com/morgn404/Tailscale"
 
 # --- what goes in each package -------------------------------------------
 

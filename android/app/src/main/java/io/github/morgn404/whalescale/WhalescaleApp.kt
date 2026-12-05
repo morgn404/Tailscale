@@ -1,4 +1,4 @@
-package io.github.k4ran909.whalescale
+package io.github.morgn404.whalescale
 
 import android.app.Application
 

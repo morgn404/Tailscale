@@ -20,12 +20,12 @@ import (
 	"connectrpc.com/connect"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	v1 "github.com/k4ran909/whalescale/gen/whalescale/v1"
-	"github.com/k4ran909/whalescale/gen/whalescale/v1/whalescalev1connect"
-	"github.com/k4ran909/whalescale/internal/key"
-	"github.com/k4ran909/whalescale/internal/nodeauth"
-	"github.com/k4ran909/whalescale/internal/policy"
-	"github.com/k4ran909/whalescale/internal/store"
+	v1 "github.com/morgn404/Tailscale/gen/whalescale/v1"
+	"github.com/morgn404/Tailscale/gen/whalescale/v1/whalescalev1connect"
+	"github.com/morgn404/Tailscale/internal/key"
+	"github.com/morgn404/Tailscale/internal/nodeauth"
+	"github.com/morgn404/Tailscale/internal/policy"
+	"github.com/morgn404/Tailscale/internal/store"
 )
 
 const keepAliveInterval = 30 * time.Second

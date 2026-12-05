@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/k4ran909/whalescale/internal/clientstate"
-	"github.com/k4ran909/whalescale/internal/localapi"
+	"github.com/morgn404/Tailscale/internal/clientstate"
+	"github.com/morgn404/Tailscale/internal/localapi"
 )
 
 func TestParseRoutes(t *testing.T) {

@@ -8,7 +8,7 @@ COPY . .
 ARG VERSION=dev
 ARG COMMIT=none
 RUN CGO_ENABLED=0 go build -trimpath \
-      -ldflags "-s -w -X github.com/k4ran909/whalescale/internal/version.Version=${VERSION} -X github.com/k4ran909/whalescale/internal/version.Commit=${COMMIT}" \
+      -ldflags "-s -w -X github.com/morgn404/Tailscale/internal/version.Version=${VERSION} -X github.com/morgn404/Tailscale/internal/version.Commit=${COMMIT}" \
       -o /out/ ./cmd/whalescale ./cmd/ws \
  && mkdir -p /out/data
 

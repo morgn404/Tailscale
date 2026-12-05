@@ -3,9 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import { api, Node } from "./api";
 import { Banner, CopyField, errText, useLoad } from "./ui";
 
-const releases = "https://github.com/k4ran909/WhaleScale/releases/latest/download";
-const androidGuide = "https://github.com/k4ran909/WhaleScale/blob/main/docs/guides/android.md";
-const installScript = "https://raw.githubusercontent.com/k4ran909/WhaleScale/main/deploy/install.sh";
+const releases = "https://github.com/morgn404/Tailscale/releases/latest/download";
+const androidGuide = "https://github.com/morgn404/Tailscale/blob/main/docs/guides/android.md";
+const installScript = "https://raw.githubusercontent.com/morgn404/Tailscale/main/deploy/install.sh";
 
 type OS = "windows" | "linux" | "macos" | "android";
 

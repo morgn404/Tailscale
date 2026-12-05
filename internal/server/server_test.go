@@ -4,7 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"github.com/k4ran909/whalescale/internal/store/storetest"
+	"github.com/morgn404/Tailscale/internal/store/storetest"
 	"io"
 	"log/slog"
 	"net/http"
@@ -14,7 +14,7 @@ import (
 	"testing/fstest"
 	"time"
 
-	"github.com/k4ran909/whalescale/internal/store"
+	"github.com/morgn404/Tailscale/internal/store"
 )
 
 func newTestServer(t *testing.T) (*httptest.Server, *store.Store) {

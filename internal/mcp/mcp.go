@@ -19,8 +19,8 @@ import (
 
 	"connectrpc.com/connect"
 
-	v1 "github.com/k4ran909/whalescale/gen/whalescale/v1"
-	"github.com/k4ran909/whalescale/gen/whalescale/v1/whalescalev1connect"
+	v1 "github.com/morgn404/Tailscale/gen/whalescale/v1"
+	"github.com/morgn404/Tailscale/gen/whalescale/v1/whalescalev1connect"
 )
 
 // ProtocolVersion is the MCP revision this server speaks.

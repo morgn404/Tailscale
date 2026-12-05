@@ -4,7 +4,7 @@ package whalescale.v1;
 
 import "google/protobuf/timestamp.proto";
 
-option go_package = "github.com/k4ran909/whalescale/gen/whalescale/v1;whalescalev1";
+option go_package = "github.com/morgn404/Tailscale/gen/whalescale/v1;whalescalev1";
 
 // ControlService is the API that agents (wsd) and the ws CLI talk to.
 //

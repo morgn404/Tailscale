@@ -14,8 +14,8 @@ import (
 	"golang.org/x/net/dns/dnsmessage"
 	"golang.zx2c4.com/wireguard/tun"
 
-	"github.com/k4ran909/whalescale/internal/dnsserver"
-	"github.com/k4ran909/whalescale/internal/filter"
+	"github.com/morgn404/Tailscale/internal/dnsserver"
+	"github.com/morgn404/Tailscale/internal/filter"
 )
 
 // udp4 builds an IPv4 UDP packet (checksum left zero, as allowed).

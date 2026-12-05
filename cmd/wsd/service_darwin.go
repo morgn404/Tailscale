@@ -8,7 +8,7 @@ import (
 	"os/exec"
 	"strings"
 
-	"github.com/k4ran909/whalescale/internal/clientstate"
+	"github.com/morgn404/Tailscale/internal/clientstate"
 )
 
 const plistPath = "/Library/LaunchDaemons/com.whalescale.wsd.plist"

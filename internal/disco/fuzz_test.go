@@ -5,7 +5,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/k4ran909/whalescale/internal/key"
+	"github.com/morgn404/Tailscale/internal/key"
 )
 
 // Disco messages arrive from anyone who can send a UDP packet.

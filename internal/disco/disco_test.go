@@ -5,7 +5,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/k4ran909/whalescale/internal/key"
+	"github.com/morgn404/Tailscale/internal/key"
 )
 
 func TestSealOpen(t *testing.T) {

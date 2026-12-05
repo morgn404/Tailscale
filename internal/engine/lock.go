@@ -6,10 +6,10 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
-	v1 "github.com/k4ran909/whalescale/gen/whalescale/v1"
-	"github.com/k4ran909/whalescale/internal/clientstate"
-	"github.com/k4ran909/whalescale/internal/netlock"
-	"github.com/k4ran909/whalescale/internal/netmap"
+	v1 "github.com/morgn404/Tailscale/gen/whalescale/v1"
+	"github.com/morgn404/Tailscale/internal/clientstate"
+	"github.com/morgn404/Tailscale/internal/netlock"
+	"github.com/morgn404/Tailscale/internal/netmap"
 )
 
 // LockStatus is this node's view of the network lock.

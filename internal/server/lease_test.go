@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/k4ran909/whalescale/internal/store"
-	"github.com/k4ran909/whalescale/internal/store/storetest"
+	"github.com/morgn404/Tailscale/internal/store"
+	"github.com/morgn404/Tailscale/internal/store/storetest"
 )
 
 // A leader that stalls (no ticks: CPU starved, paused) must stop leading

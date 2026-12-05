@@ -6,7 +6,7 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
-	v1 "github.com/k4ran909/whalescale/gen/whalescale/v1"
+	v1 "github.com/morgn404/Tailscale/gen/whalescale/v1"
 )
 
 func mustKey(t *testing.T) ed25519.PrivateKey {

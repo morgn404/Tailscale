@@ -24,7 +24,7 @@ import (
 
 	"github.com/quic-go/quic-go"
 
-	"github.com/k4ran909/whalescale/internal/key"
+	"github.com/morgn404/Tailscale/internal/key"
 )
 
 // QUIC transport. A client opens one connection, sends its credential line

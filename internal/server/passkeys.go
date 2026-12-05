@@ -15,7 +15,7 @@ import (
 	"github.com/go-webauthn/webauthn/protocol"
 	"github.com/go-webauthn/webauthn/webauthn"
 
-	"github.com/k4ran909/whalescale/internal/store"
+	"github.com/morgn404/Tailscale/internal/store"
 )
 
 // Passkeys sign a console account in with the device's own unlock (a

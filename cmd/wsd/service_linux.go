@@ -7,14 +7,14 @@ import (
 	"os/exec"
 	"strings"
 
-	"github.com/k4ran909/whalescale/internal/clientstate"
+	"github.com/morgn404/Tailscale/internal/clientstate"
 )
 
 const unitPath = "/etc/systemd/system/wsd.service"
 
 const unitTemplate = `[Unit]
 Description=Whalescale mesh VPN agent
-Documentation=https://github.com/k4ran909/WhaleScale
+Documentation=https://github.com/morgn404/Tailscale
 Wants=network-online.target
 After=network-online.target
 

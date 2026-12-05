@@ -7,7 +7,7 @@ From nothing to two devices talking to each other, in about ten minutes.
 On a Linux machine whose domain name points at it (open TCP 443 and UDP 3478–3480):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/k4ran909/WhaleScale/main/deploy/install.sh | sh -s -- --server --domain ws.example.com
+curl -fsSL https://raw.githubusercontent.com/morgn404/Tailscale/main/deploy/install.sh | sh -s -- --server --domain ws.example.com
 ```
 
 It installs the server with automatic HTTPS and prints a **setup code**. Prefer containers or a platform? See [Docker](install/docker.md), [Dokploy](install/dokploy.md) or [Kubernetes](install/kubernetes.md).
@@ -22,8 +22,8 @@ In the dashboard, **Machines → Add device** makes a *join code* and shows the 
 
 | Device | How |
 |---|---|
-| **Windows** | Run `whalescale-setup-windows-amd64.exe` from the [latest release](https://github.com/k4ran909/WhaleScale/releases/latest) and paste the join code. A tray icon shows the connection. |
-| **macOS, Linux** | `curl -fsSL https://raw.githubusercontent.com/k4ran909/WhaleScale/main/deploy/install.sh \| sh -s -- --join <join code>` |
+| **Windows** | Run `whalescale-setup-windows-amd64.exe` from the [latest release](https://github.com/morgn404/Tailscale/releases/latest) and paste the join code. A tray icon shows the connection. |
+| **macOS, Linux** | `curl -fsSL https://raw.githubusercontent.com/morgn404/Tailscale/main/deploy/install.sh \| sh -s -- --join <join code>` |
 
 Each device appears on the Machines page as it joins.
 

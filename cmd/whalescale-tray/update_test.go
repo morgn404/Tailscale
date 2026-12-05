@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/k4ran909/whalescale/internal/release"
+	"github.com/morgn404/Tailscale/internal/release"
 )
 
 func TestNewer(t *testing.T) {

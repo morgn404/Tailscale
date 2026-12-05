@@ -25,15 +25,15 @@ import (
 
 	"connectrpc.com/connect"
 
-	"github.com/k4ran909/whalescale/gen/whalescale/v1/whalescalev1connect"
-	"github.com/k4ran909/whalescale/internal/control"
-	"github.com/k4ran909/whalescale/internal/gateway"
-	"github.com/k4ran909/whalescale/internal/nodeauth"
-	"github.com/k4ran909/whalescale/internal/policy"
-	"github.com/k4ran909/whalescale/internal/relay"
-	"github.com/k4ran909/whalescale/internal/store"
-	"github.com/k4ran909/whalescale/internal/stun"
-	"github.com/k4ran909/whalescale/internal/version"
+	"github.com/morgn404/Tailscale/gen/whalescale/v1/whalescalev1connect"
+	"github.com/morgn404/Tailscale/internal/control"
+	"github.com/morgn404/Tailscale/internal/gateway"
+	"github.com/morgn404/Tailscale/internal/nodeauth"
+	"github.com/morgn404/Tailscale/internal/policy"
+	"github.com/morgn404/Tailscale/internal/relay"
+	"github.com/morgn404/Tailscale/internal/store"
+	"github.com/morgn404/Tailscale/internal/stun"
+	"github.com/morgn404/Tailscale/internal/version"
 )
 
 type Config struct {

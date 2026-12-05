@@ -4,8 +4,8 @@ description: Self-hosted mesh VPN control server (control plane, relay, STUN, we
 type: application
 version: 0.1.16
 appVersion: "0.1.16"
-home: https://github.com/k4ran909/WhaleScale
-icon: https://raw.githubusercontent.com/k4ran909/WhaleScale/main/assets/brand/app-icon.svg
+home: https://github.com/morgn404/Tailscale
+icon: https://raw.githubusercontent.com/morgn404/Tailscale/main/assets/brand/app-icon.svg
 sources:
-  - https://github.com/k4ran909/WhaleScale
+  - https://github.com/morgn404/Tailscale
 keywords: [vpn, wireguard, mesh, tailscale, headscale]

@@ -15,11 +15,11 @@ import (
 	"runtime"
 	"syscall"
 
-	"github.com/k4ran909/whalescale/internal/clientstate"
-	"github.com/k4ran909/whalescale/internal/daemon"
-	"github.com/k4ran909/whalescale/internal/engine"
-	"github.com/k4ran909/whalescale/internal/version"
-	"github.com/k4ran909/whalescale/internal/winconsole"
+	"github.com/morgn404/Tailscale/internal/clientstate"
+	"github.com/morgn404/Tailscale/internal/daemon"
+	"github.com/morgn404/Tailscale/internal/engine"
+	"github.com/morgn404/Tailscale/internal/version"
+	"github.com/morgn404/Tailscale/internal/winconsole"
 )
 
 const usage = `wsd - Whalescale node agent

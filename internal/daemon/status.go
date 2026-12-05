@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/k4ran909/whalescale/internal/clientstate"
+	"github.com/morgn404/Tailscale/internal/clientstate"
 )
 
 // statusEvery is how often the public status is rewritten; a reader can

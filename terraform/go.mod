@@ -1,4 +1,4 @@
-module github.com/k4ran909/whalescale/terraform
+module github.com/morgn404/Tailscale/terraform
 
 go 1.27.0
 
@@ -9,7 +9,7 @@ require (
 	github.com/hashicorp/terraform-plugin-framework v1.19.0
 	github.com/hashicorp/terraform-plugin-go v0.31.0
 	github.com/hashicorp/terraform-plugin-testing v1.16.0
-	github.com/k4ran909/whalescale v0.0.0
+	github.com/morgn404/Tailscale v0.0.0
 )
 
 require (
@@ -93,4 +93,4 @@ require (
 )
 
 // The provider is built from the same commit as the server it manages.
-replace github.com/k4ran909/whalescale => ../
+replace github.com/morgn404/Tailscale => ../

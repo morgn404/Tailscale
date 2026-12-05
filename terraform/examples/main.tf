@@ -1,7 +1,7 @@
 terraform {
   required_providers {
     whalescale = {
-      source = "k4ran909/whalescale"
+      source = "morgn404/whalescale"
     }
   }
 }

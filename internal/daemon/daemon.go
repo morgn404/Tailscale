@@ -14,9 +14,9 @@ import (
 	"os"
 	"sync"
 
-	"github.com/k4ran909/whalescale/internal/clientstate"
-	"github.com/k4ran909/whalescale/internal/engine"
-	"github.com/k4ran909/whalescale/internal/localapi"
+	"github.com/morgn404/Tailscale/internal/clientstate"
+	"github.com/morgn404/Tailscale/internal/engine"
+	"github.com/morgn404/Tailscale/internal/localapi"
 )
 
 type Options struct {

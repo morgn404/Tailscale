@@ -9,9 +9,9 @@ import (
 	"connectrpc.com/connect"
 	"google.golang.org/protobuf/proto"
 
-	v1 "github.com/k4ran909/whalescale/gen/whalescale/v1"
-	"github.com/k4ran909/whalescale/internal/netlock"
-	"github.com/k4ran909/whalescale/internal/store"
+	v1 "github.com/morgn404/Tailscale/gen/whalescale/v1"
+	"github.com/morgn404/Tailscale/internal/netlock"
+	"github.com/morgn404/Tailscale/internal/store"
 )
 
 // lockChain loads the network lock history from the store.

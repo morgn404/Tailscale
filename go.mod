@@ -1,4 +1,4 @@
-module github.com/k4ran909/whalescale
+module github.com/morgn404/Tailscale
 
 go 1.27.0
 

@@ -17,15 +17,15 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/k4ran909/whalescale/internal/release"
+	"github.com/morgn404/Tailscale/internal/release"
 )
 
 // Where releases come from. Before the installer runs, the release's
 // checksums.txt must carry a good signature from the release key
 // (checksums.txt.minisig), and the installer must match its checksum.
 const (
-	releasesAPI = "https://api.github.com/repos/k4ran909/WhaleScale/releases/latest"
-	downloadURL = "https://github.com/k4ran909/WhaleScale/releases/download"
+	releasesAPI = "https://api.github.com/repos/morgn404/Tailscale/releases/latest"
+	downloadURL = "https://github.com/morgn404/Tailscale/releases/download"
 )
 
 // releaseKey is the key releases must be signed with (tests swap it).

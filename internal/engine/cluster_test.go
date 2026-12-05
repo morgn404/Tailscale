@@ -2,7 +2,7 @@ package engine
 
 import (
 	"context"
-	"github.com/k4ran909/whalescale/internal/store/storetest"
+	"github.com/morgn404/Tailscale/internal/store/storetest"
 	"io"
 	"log/slog"
 	"net"
@@ -14,10 +14,10 @@ import (
 
 	"connectrpc.com/connect"
 
-	v1 "github.com/k4ran909/whalescale/gen/whalescale/v1"
-	"github.com/k4ran909/whalescale/gen/whalescale/v1/whalescalev1connect"
-	"github.com/k4ran909/whalescale/internal/server"
-	"github.com/k4ran909/whalescale/internal/store"
+	v1 "github.com/morgn404/Tailscale/gen/whalescale/v1"
+	"github.com/morgn404/Tailscale/gen/whalescale/v1/whalescalev1connect"
+	"github.com/morgn404/Tailscale/internal/server"
+	"github.com/morgn404/Tailscale/internal/store"
 )
 
 // clusterServer is one of several servers sharing a database file.

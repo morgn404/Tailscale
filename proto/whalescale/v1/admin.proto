@@ -5,7 +5,7 @@ package whalescale.v1;
 import "google/protobuf/timestamp.proto";
 import "whalescale/v1/control.proto";
 
-option go_package = "github.com/k4ran909/whalescale/gen/whalescale/v1;whalescalev1";
+option go_package = "github.com/morgn404/Tailscale/gen/whalescale/v1;whalescalev1";
 
 // AdminService manages the network. Callers authenticate with an API key
 // ("Authorization: Bearer wsapi-...") or a web console session cookie.

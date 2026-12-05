@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/k4ran909/whalescale/internal/policy"
+	"github.com/morgn404/Tailscale/internal/policy"
 )
 
 const (

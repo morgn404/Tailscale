@@ -15,8 +15,8 @@ import (
 	"fyne.io/systray"
 	"golang.org/x/sys/windows"
 
-	"github.com/k4ran909/whalescale/internal/clientstate"
-	"github.com/k4ran909/whalescale/internal/version"
+	"github.com/morgn404/Tailscale/internal/clientstate"
+	"github.com/morgn404/Tailscale/internal/version"
 )
 
 // maxPeers is how many devices the menu lists.

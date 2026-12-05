@@ -6,7 +6,7 @@ import (
 	"net/netip"
 	"testing"
 
-	"github.com/k4ran909/whalescale/internal/policy"
+	"github.com/morgn404/Tailscale/internal/policy"
 )
 
 func ipv4Packet(proto uint8, src, dst string, sport, dport uint16) []byte {

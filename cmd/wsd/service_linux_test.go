@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/k4ran909/whalescale/internal/engine"
+	"github.com/morgn404/Tailscale/internal/engine"
 )
 
 // The .deb and .rpm packages ship packaging/linux/wsd.service: it must be

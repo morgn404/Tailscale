@@ -11,8 +11,8 @@ Runs the server in Docker behind [Caddy](https://caddyserver.com/), which gets H
 ## Install
 
 ```bash
-git clone https://github.com/k4ran909/WhaleScale.git
-cd WhaleScale/deploy
+git clone https://github.com/morgn404/Tailscale.git
+cd Tailscale/deploy
 echo "WS_DOMAIN=ws.example.com" > .env
 docker compose up -d
 docker compose logs whalescale | grep setup_code   # the code that creates your admin account
@@ -40,4 +40,4 @@ docker compose logs -f whalescale
 git pull && docker compose up -d --build                  # upgrade
 ```
 
-Prefer a ready-made image? Release builds publish `ghcr.io/k4ran909/whalescale` for amd64 and arm64; use it in place of `build: ..`.
+Prefer a ready-made image? Release builds publish `ghcr.io/morgn404/whalescale` for amd64 and arm64; use it in place of `build: ..`.

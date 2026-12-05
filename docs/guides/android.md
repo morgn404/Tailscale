@@ -3,7 +3,7 @@
 The Android app puts a phone on your network like any other device: join
 with a code from the dashboard, then switch the VPN on. It is new and not on
 Google Play yet. Download `whalescale-android.apk` from the
-[latest release](https://github.com/k4ran909/WhaleScale/releases/latest/download/whalescale-android.apk)
+[latest release](https://github.com/morgn404/Tailscale/releases/latest/download/whalescale-android.apk)
 on the phone and open it (Android asks once to allow installing apps from
 your browser or file manager), or build it yourself (below). Android 8 or
 newer; arm64, 32-bit arm and x86_64.

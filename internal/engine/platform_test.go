@@ -13,7 +13,7 @@ import (
 	"golang.zx2c4.com/wireguard/tun"
 	"golang.zx2c4.com/wireguard/tun/netstack"
 
-	"github.com/k4ran909/whalescale/internal/dnsserver"
+	"github.com/morgn404/Tailscale/internal/dnsserver"
 )
 
 // fakePlatform stands in for Android's VpnService: each OpenTUN gets a

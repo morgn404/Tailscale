@@ -1,6 +1,6 @@
 [Unit]
 Description=Whalescale mesh VPN agent
-Documentation=https://github.com/k4ran909/WhaleScale
+Documentation=https://github.com/morgn404/Tailscale
 Wants=network-online.target
 After=network-online.target
 

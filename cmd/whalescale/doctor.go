@@ -13,10 +13,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/k4ran909/whalescale/internal/relay"
-	"github.com/k4ran909/whalescale/internal/server"
-	"github.com/k4ran909/whalescale/internal/store"
-	"github.com/k4ran909/whalescale/internal/stun"
+	"github.com/morgn404/Tailscale/internal/relay"
+	"github.com/morgn404/Tailscale/internal/server"
+	"github.com/morgn404/Tailscale/internal/store"
+	"github.com/morgn404/Tailscale/internal/stun"
 )
 
 type checker struct{ fails, warns int }

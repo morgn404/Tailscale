@@ -48,7 +48,7 @@ Forgot the password? On the host: `docker exec <container> whalescale admins res
 In the dashboard: **Machines → Add device**. It gives you a join code and shows the steps for Windows, macOS and Linux, then tells you when the device has joined.
 
 - **Windows:** download the installer it links to, run it, paste the code.
-- **macOS and Linux:** `curl -fsSL https://raw.githubusercontent.com/k4ran909/WhaleScale/main/deploy/install.sh | sh -s -- --join <code>`
+- **macOS and Linux:** `curl -fsSL https://raw.githubusercontent.com/morgn404/Tailscale/main/deploy/install.sh | sh -s -- --join <code>`
 
 `docker exec <container> whalescale doctor` checks HTTPS, both STUN ports and the relays from the server's side.
 

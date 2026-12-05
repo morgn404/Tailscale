@@ -9,7 +9,7 @@ for target in $targets; do
   for cmd in whalescale ws wsd; do
     echo "== $cmd $os/$arch"
     CGO_ENABLED=0 GOOS=$os GOARCH=$arch go build -trimpath \
-      -ldflags "-s -w -X github.com/k4ran909/whalescale/internal/version.Commit=$commit" \
+      -ldflags "-s -w -X github.com/morgn404/Tailscale/internal/version.Commit=$commit" \
       -o "dist/$cmd-$os-$arch" "./cmd/$cmd"
   done
 done

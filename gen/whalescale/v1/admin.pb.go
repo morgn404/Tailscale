@@ -5116,7 +5116,7 @@ const file_whalescale_v1_admin_proto_rawDesc = "" +
 	"\rUpdateSetting\x12#.whalescale.v1.UpdateSettingRequest\x1a$.whalescale.v1.UpdateSettingResponse\x12l\n" +
 	"\x13ListConsoleAccounts\x12).whalescale.v1.ListConsoleAccountsRequest\x1a*.whalescale.v1.ListConsoleAccountsResponse\x12o\n" +
 	"\x14CreateConsoleAccount\x12*.whalescale.v1.CreateConsoleAccountRequest\x1a+.whalescale.v1.CreateConsoleAccountResponse\x12o\n" +
-	"\x14DeleteConsoleAccount\x12*.whalescale.v1.DeleteConsoleAccountRequest\x1a+.whalescale.v1.DeleteConsoleAccountResponseB?Z=github.com/k4ran909/whalescale/gen/whalescale/v1;whalescalev1b\x06proto3"
+	"\x14DeleteConsoleAccount\x12*.whalescale.v1.DeleteConsoleAccountRequest\x1a+.whalescale.v1.DeleteConsoleAccountResponseB>Z<github.com/morgn404/Tailscale/gen/whalescale/v1;whalescalev1b\x06proto3"
 
 var (
 	file_whalescale_v1_admin_proto_rawDescOnce sync.Once

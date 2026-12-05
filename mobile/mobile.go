@@ -27,15 +27,15 @@ import (
 	"connectrpc.com/connect"
 	"golang.zx2c4.com/wireguard/tun"
 
-	v1 "github.com/k4ran909/whalescale/gen/whalescale/v1"
-	"github.com/k4ran909/whalescale/gen/whalescale/v1/whalescalev1connect"
-	"github.com/k4ran909/whalescale/internal/clientstate"
-	"github.com/k4ran909/whalescale/internal/dnsserver"
-	"github.com/k4ran909/whalescale/internal/engine"
-	"github.com/k4ran909/whalescale/internal/joincode"
-	"github.com/k4ran909/whalescale/internal/meshconn"
-	"github.com/k4ran909/whalescale/internal/nodeauth"
-	"github.com/k4ran909/whalescale/internal/version"
+	v1 "github.com/morgn404/Tailscale/gen/whalescale/v1"
+	"github.com/morgn404/Tailscale/gen/whalescale/v1/whalescalev1connect"
+	"github.com/morgn404/Tailscale/internal/clientstate"
+	"github.com/morgn404/Tailscale/internal/dnsserver"
+	"github.com/morgn404/Tailscale/internal/engine"
+	"github.com/morgn404/Tailscale/internal/joincode"
+	"github.com/morgn404/Tailscale/internal/meshconn"
+	"github.com/morgn404/Tailscale/internal/nodeauth"
+	"github.com/morgn404/Tailscale/internal/version"
 )
 
 // Platform is implemented by the app's VpnService.

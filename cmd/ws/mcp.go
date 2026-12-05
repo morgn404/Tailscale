@@ -6,8 +6,8 @@ import (
 	"os"
 	"os/signal"
 
-	"github.com/k4ran909/whalescale/internal/mcp"
-	"github.com/k4ran909/whalescale/internal/version"
+	"github.com/morgn404/Tailscale/internal/mcp"
+	"github.com/morgn404/Tailscale/internal/version"
 )
 
 // cmdMCP serves the Model Context Protocol on stdin/stdout, for AI agents.

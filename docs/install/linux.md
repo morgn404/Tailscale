@@ -15,7 +15,7 @@ Nothing else to install: the server is one program with its own database (SQLite
 ## Install
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/k4ran909/WhaleScale/main/deploy/install.sh | sh -s -- --server --domain ws.example.com --email you@example.com
+curl -fsSL https://raw.githubusercontent.com/morgn404/Tailscale/main/deploy/install.sh | sh -s -- --server --domain ws.example.com --email you@example.com
 ```
 
 When it finishes it prints the address and a **setup code**:
@@ -53,7 +53,7 @@ Open the address, enter the setup code, and create your admin account. That page
 The `whalescale-server` package (`.deb` or `.rpm`) installs the server in `/usr/bin`, with its systemd unit and the `whalescale` user. Upgrades then come from `apt` or `dnf`. You write the config yourself:
 
 ```bash
-curl -fLO https://github.com/k4ran909/WhaleScale/releases/latest/download/whalescale-server-amd64.deb
+curl -fLO https://github.com/morgn404/Tailscale/releases/latest/download/whalescale-server-amd64.deb
 sudo apt install ./whalescale-server-amd64.deb        # or: sudo dnf install .../whalescale-server-x86_64.rpm
 sudo cp /usr/share/doc/whalescale-server/config.example.yaml /etc/whalescale/config.yaml
 sudoedit /etc/whalescale/config.yaml                  # public-url, and tls-acme: true or your certificates

@@ -17,12 +17,12 @@ val wsVersionCode = wsVersion.substringBefore("-").split(".").map { it.toIntOrNu
 val keystore = System.getenv("WS_ANDROID_KEYSTORE")
 
 android {
-    namespace = "io.github.k4ran909.whalescale"
+    namespace = "io.github.morgn404.whalescale"
     compileSdk = 35
     buildToolsVersion = "35.0.0"
 
     defaultConfig {
-        applicationId = "io.github.k4ran909.whalescale"
+        applicationId = "io.github.morgn404.whalescale"
         minSdk = 26
         targetSdk = 35
         versionCode = wsVersionCode

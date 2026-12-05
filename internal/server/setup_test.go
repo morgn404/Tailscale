@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/k4ran909/whalescale/internal/joincode"
-	"github.com/k4ran909/whalescale/internal/store"
+	"github.com/morgn404/Tailscale/internal/joincode"
+	"github.com/morgn404/Tailscale/internal/store"
 )
 
 // postJSON posts body and returns the status, the response text and the

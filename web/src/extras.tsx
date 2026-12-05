@@ -6,7 +6,7 @@ import { ConfirmButton, Dot, Page, SecretBox, errText, timeAgo, useLoad } from "
 
 // ---------- documentation links ----------
 
-const docsBase = "https://github.com/k4ran909/WhaleScale/blob/main/docs/";
+const docsBase = "https://github.com/morgn404/Tailscale/blob/main/docs/";
 
 /** doc links a page of the documentation on GitHub, with an optional
  * heading anchor. */

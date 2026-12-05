@@ -2,11 +2,11 @@
 # Whalescale installer for Linux and macOS.
 #
 #   A device:
-#     curl -fsSL https://raw.githubusercontent.com/k4ran909/WhaleScale/main/deploy/install.sh | sh -s -- --join wsjoin-...
+#     curl -fsSL https://raw.githubusercontent.com/morgn404/Tailscale/main/deploy/install.sh | sh -s -- --join wsjoin-...
 #
 #   The server, ready to use (Linux with systemd; DNS for the domain must
 #   point at this machine):
-#     curl -fsSL https://raw.githubusercontent.com/k4ran909/WhaleScale/main/deploy/install.sh | sh -s -- --server --domain ws.example.com
+#     curl -fsSL https://raw.githubusercontent.com/morgn404/Tailscale/main/deploy/install.sh | sh -s -- --server --domain ws.example.com
 #
 # Options:
 #   --join CODE             join your network (code from the dashboard: Machines -> Add device)
@@ -23,7 +23,7 @@
 # /usr/local/bin.
 set -eu
 
-REPO="k4ran909/WhaleScale"
+REPO="morgn404/Tailscale"
 # The release key's public half (internal/release.PublicKey).
 RELEASE_KEY="RWQTDZ8OU3crgX88ZlDbLDwo0k+eu+ZQJMQ/DF3FsOwAoYXbEWqs6Jz5"
 VERSION="latest"

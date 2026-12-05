@@ -13,11 +13,11 @@ import (
 	"text/tabwriter"
 	"time"
 
-	"github.com/k4ran909/whalescale/internal/control"
-	"github.com/k4ran909/whalescale/internal/joincode"
-	"github.com/k4ran909/whalescale/internal/passwd"
-	"github.com/k4ran909/whalescale/internal/policy"
-	"github.com/k4ran909/whalescale/internal/store"
+	"github.com/morgn404/Tailscale/internal/control"
+	"github.com/morgn404/Tailscale/internal/joincode"
+	"github.com/morgn404/Tailscale/internal/passwd"
+	"github.com/morgn404/Tailscale/internal/policy"
+	"github.com/morgn404/Tailscale/internal/store"
 )
 
 // cliAudit records an admin command in the audit log as "cli:<OS user>".

@@ -14,9 +14,9 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
-	v1 "github.com/k4ran909/whalescale/gen/whalescale/v1"
-	"github.com/k4ran909/whalescale/internal/israce"
-	"github.com/k4ran909/whalescale/internal/policy"
+	v1 "github.com/morgn404/Tailscale/gen/whalescale/v1"
+	"github.com/morgn404/Tailscale/internal/israce"
+	"github.com/morgn404/Tailscale/internal/policy"
 )
 
 // TestLoad10k connects 10,000 simulated nodes (WHALESCALE_LOADTEST_NODES

@@ -16,6 +16,6 @@ mkdir -p android/app/libs
 # arm64 and arm for phones, amd64 for the emulator. API 26 is the app's
 # minSdk.
 gomobile bind -target=android/arm64,android/arm,android/amd64 -androidapi 26 -trimpath \
-  -ldflags "-s -w -X github.com/k4ran909/whalescale/internal/version.Version=$version -X github.com/k4ran909/whalescale/internal/version.Commit=$commit" \
+  -ldflags "-s -w -X github.com/morgn404/Tailscale/internal/version.Version=$version -X github.com/morgn404/Tailscale/internal/version.Commit=$commit" \
   -o android/app/libs/whalescale.aar ./mobile
 echo "built android/app/libs/whalescale.aar ($version)"

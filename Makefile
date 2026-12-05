@@ -1,5 +1,5 @@
 COMMIT  := $(shell git rev-parse --short HEAD 2>/dev/null || echo none)
-LDFLAGS := -s -w -X github.com/k4ran909/whalescale/internal/version.Commit=$(COMMIT)
+LDFLAGS := -s -w -X github.com/morgn404/Tailscale/internal/version.Commit=$(COMMIT)
 
 .PHONY: build test generate lint clean web docker loadtest terraform
 

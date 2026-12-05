@@ -8,7 +8,7 @@ import (
 	connect "connectrpc.com/connect"
 	context "context"
 	errors "errors"
-	v1 "github.com/k4ran909/whalescale/gen/whalescale/v1"
+	v1 "github.com/morgn404/Tailscale/gen/whalescale/v1"
 	http "net/http"
 	strings "strings"
 )

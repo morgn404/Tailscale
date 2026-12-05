@@ -1,4 +1,4 @@
-package io.github.k4ran909.whalescale
+package io.github.morgn404.whalescale
 
 import android.app.PendingIntent
 import android.content.Context
@@ -129,8 +129,8 @@ class WhalescaleVpnService : VpnService(), Platform {
 
     companion object {
         private const val TAG = "Whalescale"
-        const val ACTION_CONNECT = "io.github.k4ran909.whalescale.CONNECT"
-        const val ACTION_DISCONNECT = "io.github.k4ran909.whalescale.DISCONNECT"
+        const val ACTION_CONNECT = "io.github.morgn404.whalescale.CONNECT"
+        const val ACTION_DISCONNECT = "io.github.morgn404.whalescale.DISCONNECT"
 
         fun connect(c: Context) {
             c.startService(Intent(c, WhalescaleVpnService::class.java).setAction(ACTION_CONNECT))

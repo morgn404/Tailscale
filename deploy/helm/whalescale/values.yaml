@@ -4,7 +4,7 @@
 # different publicURLs) against the same PostgreSQL database.
 
 image:
-  repository: ghcr.io/k4ran909/whalescale
+  repository: ghcr.io/morgn404/whalescale
   # Defaults to the chart's appVersion.
   tag: ""
   pullPolicy: IfNotPresent

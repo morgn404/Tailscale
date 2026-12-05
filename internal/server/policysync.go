@@ -15,7 +15,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/k4ran909/whalescale/internal/policy"
+	"github.com/morgn404/Tailscale/internal/policy"
 )
 
 // Policy sync ("GitOps"): the policy lives in a Git repository and the

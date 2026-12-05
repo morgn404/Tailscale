@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/k4ran909/whalescale/internal/disco"
-	"github.com/k4ran909/whalescale/internal/key"
+	"github.com/morgn404/Tailscale/internal/disco"
+	"github.com/morgn404/Tailscale/internal/key"
 )
 
 func newTestConn(t *testing.T) (*Conn, key.Private, key.Private) {

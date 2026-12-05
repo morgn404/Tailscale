@@ -30,10 +30,10 @@ import (
 
 	"golang.zx2c4.com/wireguard/conn"
 
-	"github.com/k4ran909/whalescale/internal/disco"
-	"github.com/k4ran909/whalescale/internal/key"
-	"github.com/k4ran909/whalescale/internal/relay"
-	"github.com/k4ran909/whalescale/internal/stun"
+	"github.com/morgn404/Tailscale/internal/disco"
+	"github.com/morgn404/Tailscale/internal/key"
+	"github.com/morgn404/Tailscale/internal/relay"
+	"github.com/morgn404/Tailscale/internal/stun"
 )
 
 const (

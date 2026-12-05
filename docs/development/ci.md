@@ -50,7 +50,7 @@ Without Dokploy, the same file works with `docker compose up -d` behind any reve
 
 ## 3. Turn on the repository
 
-In Woodpecker: **Add repository** → `k4ran909/WhaleScale` → enable. Then in its settings:
+In Woodpecker: **Add repository** → `morgn404/Tailscale` → enable. Then in its settings:
 
 - **Project → Require approval for:** pull requests from forks. The repository is public, and pipelines run on your server: approve fork pull requests after reading them.
 - **Project → Timeout:** 60 minutes (race tests on a small server are slow).

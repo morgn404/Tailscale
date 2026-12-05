@@ -10,7 +10,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
-	v1 "github.com/k4ran909/whalescale/gen/whalescale/v1"
+	v1 "github.com/morgn404/Tailscale/gen/whalescale/v1"
 )
 
 type userResource struct{ c *client }

@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/k4ran909/whalescale/internal/key"
-	"github.com/k4ran909/whalescale/internal/nodeauth"
+	"github.com/morgn404/Tailscale/internal/key"
+	"github.com/morgn404/Tailscale/internal/nodeauth"
 )
 
 func TestRelay(t *testing.T) {

@@ -3,7 +3,7 @@ package engine
 import (
 	"golang.zx2c4.com/wireguard/tun"
 
-	"github.com/k4ran909/whalescale/internal/filter"
+	"github.com/morgn404/Tailscale/internal/filter"
 )
 
 // filteredTUN applies the packet filter between WireGuard and the OS:

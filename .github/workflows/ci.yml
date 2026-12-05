@@ -110,7 +110,7 @@ jobs:
           CGO_ENABLED: "0"
         run: |
           for cmd in whalescale ws wsd; do
-            go build -trimpath -ldflags "-s -w -X github.com/k4ran909/whalescale/internal/version.Commit=${GITHUB_SHA::7}" \
+            go build -trimpath -ldflags "-s -w -X github.com/morgn404/Tailscale/internal/version.Commit=${GITHUB_SHA::7}" \
               -o dist/$cmd-${{ matrix.goos }}-${{ matrix.goarch }} ./cmd/$cmd
           done
       - uses: actions/upload-artifact@v4

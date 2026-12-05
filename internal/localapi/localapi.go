@@ -19,8 +19,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/k4ran909/whalescale/internal/clientstate"
-	"github.com/k4ran909/whalescale/internal/engine"
+	"github.com/morgn404/Tailscale/internal/clientstate"
+	"github.com/morgn404/Tailscale/internal/engine"
 )
 
 // maxSocketPath stays under the ~108-byte sun_path limit on every OS.

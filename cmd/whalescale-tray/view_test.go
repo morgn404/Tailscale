@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/k4ran909/whalescale/internal/clientstate"
+	"github.com/morgn404/Tailscale/internal/clientstate"
 )
 
 func TestViewOf(t *testing.T) {

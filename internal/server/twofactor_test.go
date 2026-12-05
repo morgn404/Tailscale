@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/k4ran909/whalescale/internal/passwd"
-	"github.com/k4ran909/whalescale/internal/totp"
+	"github.com/morgn404/Tailscale/internal/passwd"
+	"github.com/morgn404/Tailscale/internal/totp"
 )
 
 // Two-factor sign-in: turning it on needs the password and a code from

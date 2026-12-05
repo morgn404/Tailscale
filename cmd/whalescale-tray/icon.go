@@ -3,7 +3,7 @@ package main
 import (
 	"image/color"
 
-	"github.com/k4ran909/whalescale/internal/brand"
+	"github.com/morgn404/Tailscale/internal/brand"
 )
 
 // colors are the icon's backgrounds: the logo's navy when connected.

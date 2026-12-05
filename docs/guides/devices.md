@@ -4,15 +4,15 @@ Put computers, servers and phones on your network: the Windows installer and tra
 
 The dashboard's **Machines → Add device** walks you through it and shows each device appear as it joins. It makes a *join code*: the server's address and a key in one string (`wsjoin-…`), as secret as a password. A code works for one device for a day, or for several devices for a week if you choose that.
 
-- **Windows:** run `whalescale-setup-windows-amd64.exe` (`-arm64` for ARM laptops) from the [latest release](https://github.com/k4ran909/WhaleScale/releases/latest) and paste the join code. It installs the network driver and the service, puts `ws` on the PATH, joins, and adds a **tray icon** next to the clock: the whale on blue while connected, on grey when not (amber while connecting). Its menu shows this PC's address and your devices (click one to copy its address), and has Connect, Disconnect, Open dashboard, Open terminal and the installed version. It checks for new releases twice a day and offers **Update to vX.Y.Z**: that downloads the installer, checks that the release's checksums are signed with the Whalescale release key and that the installer matches them, and installs it over the old version, keeping this PC on its network. Connect, Disconnect, Open terminal and Update ask for administrator rights. **Exit** closes only the icon: Whalescale keeps the PC connected in the background, and the icon comes back at the next sign-in (or from the Start menu). To upgrade by hand, just run the new installer over the old one; there's no need to uninstall first. Windows may tuck the icon under the **^** arrow. Whalescale also adds a Windows Firewall rule (`WhalescaleIn`) that lets traffic in on its own adapter only, where its packet filter already enforces your access policy; without it Windows treats the adapter as a public network and drops everything, ping included. Windows may warn that the publisher is unknown, because the installer isn't code-signed yet: choose **More info → Run anyway**. For scripted installs: `whalescale-setup-windows-amd64.exe /S /JOIN=wsjoin-…`.
+- **Windows:** run `whalescale-setup-windows-amd64.exe` (`-arm64` for ARM laptops) from the [latest release](https://github.com/morgn404/Tailscale/releases/latest) and paste the join code. It installs the network driver and the service, puts `ws` on the PATH, joins, and adds a **tray icon** next to the clock: the whale on blue while connected, on grey when not (amber while connecting). Its menu shows this PC's address and your devices (click one to copy its address), and has Connect, Disconnect, Open dashboard, Open terminal and the installed version. It checks for new releases twice a day and offers **Update to vX.Y.Z**: that downloads the installer, checks that the release's checksums are signed with the Whalescale release key and that the installer matches them, and installs it over the old version, keeping this PC on its network. Connect, Disconnect, Open terminal and Update ask for administrator rights. **Exit** closes only the icon: Whalescale keeps the PC connected in the background, and the icon comes back at the next sign-in (or from the Start menu). To upgrade by hand, just run the new installer over the old one; there's no need to uninstall first. Windows may tuck the icon under the **^** arrow. Whalescale also adds a Windows Firewall rule (`WhalescaleIn`) that lets traffic in on its own adapter only, where its packet filter already enforces your access policy; without it Windows treats the adapter as a public network and drops everything, ping included. Windows may warn that the publisher is unknown, because the installer isn't code-signed yet: choose **More info → Run anyway**. For scripted installs: `whalescale-setup-windows-amd64.exe /S /JOIN=wsjoin-…`.
 - **macOS and Linux:**
 
   ```bash
-  curl -fsSL https://raw.githubusercontent.com/k4ran909/WhaleScale/main/deploy/install.sh | sh -s -- --join wsjoin-...
+  curl -fsSL https://raw.githubusercontent.com/morgn404/Tailscale/main/deploy/install.sh | sh -s -- --join wsjoin-...
   ```
 
 - **Linux, with a package:** see [Linux packages](#linux-packages) below. The system's package manager then installs upgrades.
-- **Android:** install [`whalescale-android.apk`](https://github.com/k4ran909/WhaleScale/releases/latest/download/whalescale-android.apk) on the phone (see the [Android app](android.md) guide), then tap **Scan QR code** and scan the code the dashboard's Android tab shows, or paste the join code.
+- **Android:** install [`whalescale-android.apk`](https://github.com/morgn404/Tailscale/releases/latest/download/whalescale-android.apk) on the phone (see the [Android app](android.md) guide), then tap **Scan QR code** and scan the code the dashboard's Android tab shows, or paste the join code.
 - **Already installed:** `sudo ws login wsjoin-…` (on Windows, `ws login wsjoin-…` in a terminal opened as Administrator). It joins and connects.
 
 Then:
@@ -36,9 +36,9 @@ Every release has `.deb` and `.rpm` packages for amd64 and arm64, under fixed na
 
 | System | Install |
 |---|---|
-| Debian, Ubuntu, Mint, Pop!_OS, Raspberry Pi OS | `curl -fLO https://github.com/k4ran909/WhaleScale/releases/latest/download/whalescale-amd64.deb && sudo apt install ./whalescale-amd64.deb` |
-| Fedora, RHEL, Rocky, Alma, CentOS Stream | `sudo dnf install https://github.com/k4ran909/WhaleScale/releases/latest/download/whalescale-x86_64.rpm` |
-| openSUSE | `sudo zypper install https://github.com/k4ran909/WhaleScale/releases/latest/download/whalescale-x86_64.rpm` |
+| Debian, Ubuntu, Mint, Pop!_OS, Raspberry Pi OS | `curl -fLO https://github.com/morgn404/Tailscale/releases/latest/download/whalescale-amd64.deb && sudo apt install ./whalescale-amd64.deb` |
+| Fedora, RHEL, Rocky, Alma, CentOS Stream | `sudo dnf install https://github.com/morgn404/Tailscale/releases/latest/download/whalescale-x86_64.rpm` |
+| openSUSE | `sudo zypper install https://github.com/morgn404/Tailscale/releases/latest/download/whalescale-x86_64.rpm` |
 
 On ARM (Raspberry Pi 4/5 with a 64-bit system, ARM servers), use `whalescale-arm64.deb` or `whalescale-aarch64.rpm`. Then join:
 

@@ -15,8 +15,8 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/k4ran909/whalescale/internal/store"
-	"github.com/k4ran909/whalescale/internal/version"
+	"github.com/morgn404/Tailscale/internal/store"
+	"github.com/morgn404/Tailscale/internal/version"
 )
 
 const usage = `whalescale - self-hosted mesh VPN server

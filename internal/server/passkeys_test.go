@@ -17,8 +17,8 @@ import (
 
 	"github.com/fxamacker/cbor/v2"
 
-	"github.com/k4ran909/whalescale/internal/control"
-	"github.com/k4ran909/whalescale/internal/passwd"
+	"github.com/morgn404/Tailscale/internal/control"
+	"github.com/morgn404/Tailscale/internal/passwd"
 )
 
 var b64 = base64.RawURLEncoding

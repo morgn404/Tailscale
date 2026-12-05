@@ -24,7 +24,7 @@ steps:
       - sh scripts/ci/retry.sh apt-get update -qq
       - sh scripts/ci/retry.sh apt-get install -y -qq rpm
       - mkdir -p build/bin
-      - for c in whalescale ws wsd; do go build -trimpath -ldflags "-X github.com/k4ran909/whalescale/internal/version.Version=v0.0.0-ci" -o build/bin/$c ./cmd/$c; done
+      - for c in whalescale ws wsd; do go build -trimpath -ldflags "-X github.com/morgn404/Tailscale/internal/version.Version=v0.0.0-ci" -o build/bin/$c ./cmd/$c; done
       - sh scripts/ci/linux-packages.sh v0.0.0-ci "$(go env GOARCH)" build/bin build/packages
 
   - name: deb installs on debian

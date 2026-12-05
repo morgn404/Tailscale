@@ -2,7 +2,7 @@ package store
 
 import (
 	"context"
-	"github.com/k4ran909/whalescale/internal/store/storetest"
+	"github.com/morgn404/Tailscale/internal/store/storetest"
 	"testing"
 	"time"
 )

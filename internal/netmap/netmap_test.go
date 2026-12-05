@@ -6,7 +6,7 @@ import (
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protoreflect"
 
-	v1 "github.com/k4ran909/whalescale/gen/whalescale/v1"
+	v1 "github.com/morgn404/Tailscale/gen/whalescale/v1"
 )
 
 // Every settings field must survive a delta without settings, so a field

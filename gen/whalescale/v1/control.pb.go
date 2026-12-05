@@ -2897,7 +2897,7 @@ const file_whalescale_v1_control_proto_rawDesc = "" +
 	"\rRequestAccess\x12#.whalescale.v1.RequestAccessRequest\x1a$.whalescale.v1.RequestAccessResponse\x12Q\n" +
 	"\n" +
 	"ListAccess\x12 .whalescale.v1.ListAccessRequest\x1a!.whalescale.v1.ListAccessResponse\x12E\n" +
-	"\x06Logout\x12\x1c.whalescale.v1.LogoutRequest\x1a\x1d.whalescale.v1.LogoutResponseB?Z=github.com/k4ran909/whalescale/gen/whalescale/v1;whalescalev1b\x06proto3"
+	"\x06Logout\x12\x1c.whalescale.v1.LogoutRequest\x1a\x1d.whalescale.v1.LogoutResponseB>Z<github.com/morgn404/Tailscale/gen/whalescale/v1;whalescalev1b\x06proto3"
 
 var (
 	file_whalescale_v1_control_proto_rawDescOnce sync.Once

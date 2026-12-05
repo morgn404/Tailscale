@@ -13,7 +13,7 @@ import (
 
 	"golang.org/x/crypto/nacl/box"
 
-	"github.com/k4ran909/whalescale/internal/key"
+	"github.com/morgn404/Tailscale/internal/key"
 )
 
 // Magic starts every disco packet: "WS" followed by the UTF-8 whale emoji.

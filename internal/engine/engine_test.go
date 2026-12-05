@@ -6,8 +6,8 @@ import (
 	"crypto/ed25519"
 	"encoding/base64"
 	"fmt"
-	"github.com/k4ran909/whalescale/internal/netlock"
-	"github.com/k4ran909/whalescale/internal/store/storetest"
+	"github.com/morgn404/Tailscale/internal/netlock"
+	"github.com/morgn404/Tailscale/internal/store/storetest"
 	"google.golang.org/protobuf/proto"
 	"io"
 	"log/slog"
@@ -29,12 +29,12 @@ import (
 	"golang.org/x/crypto/ssh"
 	"golang.org/x/net/dns/dnsmessage"
 
-	v1 "github.com/k4ran909/whalescale/gen/whalescale/v1"
-	"github.com/k4ran909/whalescale/gen/whalescale/v1/whalescalev1connect"
-	"github.com/k4ran909/whalescale/internal/clientstate"
-	"github.com/k4ran909/whalescale/internal/server"
-	"github.com/k4ran909/whalescale/internal/sshserver"
-	"github.com/k4ran909/whalescale/internal/store"
+	v1 "github.com/morgn404/Tailscale/gen/whalescale/v1"
+	"github.com/morgn404/Tailscale/gen/whalescale/v1/whalescalev1connect"
+	"github.com/morgn404/Tailscale/internal/clientstate"
+	"github.com/morgn404/Tailscale/internal/server"
+	"github.com/morgn404/Tailscale/internal/sshserver"
+	"github.com/morgn404/Tailscale/internal/store"
 )
 
 type testNet struct {

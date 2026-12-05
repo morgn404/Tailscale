@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/k4ran909/whalescale/internal/passwd"
-	"github.com/k4ran909/whalescale/internal/store"
+	"github.com/morgn404/Tailscale/internal/passwd"
+	"github.com/morgn404/Tailscale/internal/store"
 )
 
 func settingOf(t *testing.T, out map[string]any, name string) map[string]any {

@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/k4ran909/whalescale/internal/nodeauth"
+	"github.com/morgn404/Tailscale/internal/nodeauth"
 )
 
 func TestMatch(t *testing.T) {

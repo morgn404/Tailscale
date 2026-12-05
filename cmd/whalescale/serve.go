@@ -20,14 +20,14 @@ import (
 
 	"golang.org/x/crypto/acme/autocert"
 
-	"github.com/k4ran909/whalescale/internal/config"
-	"github.com/k4ran909/whalescale/internal/control"
-	"github.com/k4ran909/whalescale/internal/policy"
-	"github.com/k4ran909/whalescale/internal/server"
-	"github.com/k4ran909/whalescale/internal/store"
-	"github.com/k4ran909/whalescale/internal/stun"
-	"github.com/k4ran909/whalescale/internal/version"
-	"github.com/k4ran909/whalescale/web"
+	"github.com/morgn404/Tailscale/internal/config"
+	"github.com/morgn404/Tailscale/internal/control"
+	"github.com/morgn404/Tailscale/internal/policy"
+	"github.com/morgn404/Tailscale/internal/server"
+	"github.com/morgn404/Tailscale/internal/store"
+	"github.com/morgn404/Tailscale/internal/stun"
+	"github.com/morgn404/Tailscale/internal/version"
+	"github.com/morgn404/Tailscale/web"
 )
 
 type serveOpts struct {

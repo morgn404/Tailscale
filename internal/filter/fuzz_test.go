@@ -4,7 +4,7 @@ import (
 	"net/netip"
 	"testing"
 
-	"github.com/k4ran909/whalescale/internal/policy"
+	"github.com/morgn404/Tailscale/internal/policy"
 )
 
 // Packets reach the filter straight out of WireGuard, from any peer.
