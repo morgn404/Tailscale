@@ -25,7 +25,7 @@ set -eu
 
 REPO="morgn404/Tailscale"
 # The release key's public half (internal/release.PublicKey).
-RELEASE_KEY="RWQTDZ8OU3crgX88ZlDbLDwo0k+eu+ZQJMQ/DF3FsOwAoYXbEWqs6Jz5"
+RELEASE_KEY="RWQSmRjsKD4k8SWm0b0Jy6skbDSk7IcTgJxxg2M/hFQd8ZBTLJXQs3I4"
 VERSION="latest"
 SERVER=0
 JOIN=""

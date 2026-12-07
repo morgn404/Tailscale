@@ -60,10 +60,10 @@ The packages aren't signed themselves. They're listed in the signed `checksums.t
 
 ## Verifying downloads
 
-Every release from v0.1.8 on signs its `checksums.txt` with the Whalescale release key ([packaging/release-key.pub](../../packaging/release-key.pub)), in [minisign](https://jedisct1.github.io/minisign/)'s format, and lists what went into the programs in `sbom.cdx.json` (CycloneDX). To check a download by hand:
+Every release from v0.1.17 on signs its `checksums.txt` with the Whalescale release key ([packaging/release-key.pub](../../packaging/release-key.pub)), in [minisign](https://jedisct1.github.io/minisign/)'s format, and lists what went into the programs in `sbom.cdx.json` (CycloneDX). v0.1.8 to v0.1.16 were signed with an earlier key that is lost; their downloads on github.com/morgn404/Tailscale were rebuilt without a signature, so check those with `checksums.txt` alone. To check a download by hand:
 
 ```bash
-minisign -Vm checksums.txt -P RWQTDZ8OU3crgX88ZlDbLDwo0k+eu+ZQJMQ/DF3FsOwAoYXbEWqs6Jz5
+minisign -Vm checksums.txt -P RWQSmRjsKD4k8SWm0b0Jy6skbDSk7IcTgJxxg2M/hFQd8ZBTLJXQs3I4
 sha256sum -c --ignore-missing checksums.txt
 ```
 

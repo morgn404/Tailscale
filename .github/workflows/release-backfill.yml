@@ -1,0 +1,91 @@
+name: release-backfill
+
+# Rebuilds the GitHub release of an old tag (v0.1.8 to v0.1.16) after the
+# move to github.com/morgn404/Tailscale. Those tags sign checksums.txt with
+# the old release key, which is lost, so this runs the tag's own
+# release-archives.sh with the signing step taken out and publishes the
+# downloads unsigned. Run it by hand (Actions → release-backfill → Run
+# workflow), one tag at a time and oldest first, so the image's 0.1 tag
+# ends on the newest one. New releases use release.yml.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to rebuild, e.g. v0.1.8"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Build archives, installers and packages (unsigned)
+        env:
+          VERSION: ${{ inputs.tag }}
+        run: |
+          set -eu
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq zip unzip nsis rpm
+          export CI_COMMIT_SHA=$(git rev-parse HEAD)
+          # The lost key can't sign: drop the sign and verify lines.
+          sed -i -e '/internal\/release\/tool sign/d' -e '/^minisign -Vm/d' scripts/ci/release-archives.sh
+          sh scripts/ci/release-archives.sh "$VERSION"
+          notes=build/release-notes.md
+          [ -f "$notes" ] || : > "$notes"
+          grep -v 'minisig' "$notes" > build/notes.md || true
+          {
+            echo "> Rebuilt for github.com/morgn404/Tailscale. This version's built-in update and download links still point at the old, deleted account, so update to the latest release by hand. Its checksums.txt is not signed: the key it was signed with is lost."
+            echo
+            cat build/notes.md
+          } > build/release-notes.md
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${{ inputs.tag }}" dist/* --notes-file build/release-notes.md --generate-notes --verify-tag --latest=false
+
+  image:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/whalescale
+          tags: |
+            type=semver,pattern={{version}},value=${{ inputs.tag }}
+            type=semver,pattern={{major}}.{{minor}},value=${{ inputs.tag }}
+          flavor: latest=false
+      - id: sha
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            VERSION=${{ inputs.tag }}
+            COMMIT=${{ steps.sha.outputs.sha }}
