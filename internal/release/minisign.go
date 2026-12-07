@@ -5,8 +5,8 @@
 //
 //	minisign -Vm checksums.txt -P <PublicKey>
 //
-// The release key's private half is a Woodpecker secret
-// (release_signing_key); PublicKey below is its public half, which the
+// The release key's private half is a GitHub Actions secret
+// (RELEASE_SIGNING_KEY); PublicKey below is its public half, which the
 // tray's updater trusts.
 package release
 
@@ -29,7 +29,7 @@ import (
 const PublicKey = "RWQTDZ8OU3crgX88ZlDbLDwo0k+eu+ZQJMQ/DF3FsOwAoYXbEWqs6Jz5"
 
 // Key is a release signing key. Its text form (Encode) is what the
-// release_signing_key secret holds.
+// RELEASE_SIGNING_KEY secret holds.
 type Key struct {
 	ID   [8]byte
 	Priv ed25519.PrivateKey

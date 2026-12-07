@@ -1,0 +1,44 @@
+name: android
+
+# The Android app: the Go core built with gomobile, then a debug APK with
+# Gradle. Releases build the signed APK (release.yml).
+#
+# JDK, Android SDK and NDK (about 3 GB) are installed by
+# scripts/ci/android-sdk.sh and cached between runs.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  debug-apk:
+    runs-on: ubuntu-latest
+    env:
+      ANDROID_TOOLS: /home/runner/android-tools
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/cache@v4
+        with:
+          path: ~/android-tools
+          key: android-tools-${{ hashFiles('scripts/ci/android-sdk.sh') }}
+      - uses: actions/cache@v4
+        with:
+          path: ~/.gradle
+          key: gradle-${{ hashFiles('android/**/*.gradle.kts', 'android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-
+      - name: Android SDK and NDK
+        run: sh scripts/ci/android-sdk.sh
+      - name: Build the debug APK
+        run: sh scripts/ci/android-build.sh debug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: whalescale-android-debug
+          path: dist/whalescale-android-debug.apk

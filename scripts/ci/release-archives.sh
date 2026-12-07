@@ -1,7 +1,7 @@
 #!/bin/sh
 # Builds the release downloads for tag $1 (e.g. v1.2.3) into dist/: an
 # archive per OS/arch, Windows installers, Linux .deb and .rpm packages,
-# the Android APK when the 'android apk' step built one, an SBOM, and
+# the Android APK when release.yml's android job built one, an SBOM, and
 # checksums signed with the release key ($RELEASE_SIGNING_KEY, see
 # docs/development/ci.md). Also writes build/release-notes.md.
 # Needs zip, unzip, curl, makensis (NSIS), dpkg-deb, rpmbuild and minisign.
@@ -46,8 +46,8 @@ for target in linux/amd64 linux/arm64 darwin/amd64 darwin/arm64 windows/amd64 wi
     sh scripts/ci/linux-packages.sh "$version" "$arch" "$out" dist
   fi
 done
-# The Android APK, if the 'android apk' step built it (it can't on an
-# agent without amd64 emulation). The release notes list it only then.
+# The Android APK, if release.yml's android job built it (it can't
+# without the keystore secrets). The release notes list it only then.
 apk=${ANDROID_APK:-build-android/whalescale-android.apk}
 if [ -f "$apk" ]; then
   cp "$apk" dist/whalescale-android.apk

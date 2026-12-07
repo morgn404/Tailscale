@@ -1,5 +1,15 @@
 name: release
 
+# On a v* tag: archives, Windows installers, .deb/.rpm packages, the signed
+# Android APK, an SBOM and signed checksums on GitHub Releases; multi-arch
+# images on ghcr.io. Secrets (Settings → Secrets and variables → Actions;
+# see docs/development/ci.md):
+#   RELEASE_SIGNING_KEY        signs checksums.txt; required, the tray's
+#                              updater refuses unsigned releases
+#   ANDROID_KEYSTORE           the APK's signing key (.jks, base64) and its
+#   ANDROID_KEYSTORE_PASSWORD  password; without them the release goes out
+#                              without the APK
+
 on:
   push:
     tags: ["v*"]
@@ -8,24 +18,61 @@ permissions:
   contents: write
 
 jobs:
+  android:
+    # Allowed to fail: then the release goes out without the APK, and
+    # release-archives.sh leaves the Android row out of the notes.
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    env:
+      ANDROID_TOOLS: /home/runner/android-tools
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/cache@v4
+        with:
+          path: ~/android-tools
+          key: android-tools-${{ hashFiles('scripts/ci/android-sdk.sh') }}
+      - name: Build the signed APK
+        env:
+          ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+          WS_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: sh scripts/ci/android-release.sh "${{ github.ref_name }}" build-android/whalescale-android.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: build-android/whalescale-android.apk
+
   build:
+    needs: android
+    # Runs whether or not the APK was built.
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
-      - name: Build archives and Windows installers
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: android-apk
+          path: build-android
+      - name: Build archives, installers, packages and signed checksums
         env:
           VERSION: ${{ github.ref_name }}
           CI_COMMIT_SHA: ${{ github.sha }}
+          # The release key's private half (internal/release/tool keygen).
+          RELEASE_SIGNING_KEY: ${{ secrets.RELEASE_SIGNING_KEY }}
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq nsis
+          sudo apt-get install -y -qq zip unzip nsis minisign rpm
           sh scripts/ci/release-archives.sh "$VERSION"
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
+        # The "which file do I need?" guide, then GitHub's list of changes.
         run: gh release create "${{ github.ref_name }}" dist/* --notes-file build/release-notes.md --generate-notes --verify-tag
 
   image:
@@ -46,10 +93,11 @@ jobs:
         uses: docker/metadata-action@v5
         with:
           images: ghcr.io/${{ github.repository_owner }}/whalescale
-          # v1.2.3 -> 1.2.3, 1.2 and latest (the Helm chart's appVersion form)
+          # v1.2.3 -> 1.2.3, 1.2, 1 and latest (the Helm chart's appVersion form)
           tags: |
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
+            type=semver,pattern={{major}}
       - uses: docker/build-push-action@v6
         with:
           context: .

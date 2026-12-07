@@ -13,9 +13,9 @@ keytool=${2:-keytool}
 alias=${WS_ANDROID_KEY_ALIAS:-whalescale}
 echo "android keystore: $(wc -c < "$key") bytes, sha256 $(sha256sum "$key" | cut -d' ' -f1)"
 if ! out=$("$keytool" -list -keystore "$key" -storepass:env WS_ANDROID_KEYSTORE_PASSWORD -alias "$alias" 2>&1); then
-  echo "android keystore: can't open it with the android_keystore_password secret, or it has no key \"$alias\":" >&2
+  echo "android keystore: can't open it with the ANDROID_KEYSTORE_PASSWORD secret, or it has no key \"$alias\":" >&2
   echo "$out" | grep -iv 'picked up' >&2
-  echo "If the size and SHA-256 above match your .jks, the password secret is wrong; if not, the android_keystore secret holds another file." >&2
+  echo "If the size and SHA-256 above match your .jks, the password secret is wrong; if not, the ANDROID_KEYSTORE secret holds another file." >&2
   exit 1
 fi
 echo "android keystore: password and key \"$alias\" OK"

@@ -88,6 +88,75 @@ jobs:
             --set oidc.issuer=https://auth.example.com --set oidc.clientID=ws --set oidc.clientSecret=x > /dev/null
           ! helm template ws deploy/helm/whalescale > /dev/null 2>&1 # publicURL is required
 
+  installer:
+    # The Windows installer must build: packaging/windows/whalescale.nsi
+    # with the Wintun driver. (Releases build and publish it.)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Build the Windows installer
+        env:
+          CGO_ENABLED: "0"
+          GOOS: windows
+          GOARCH: amd64
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq nsis
+          sh scripts/ci/wintun.sh build/wintun
+          mkdir -p build/setup
+          go build -trimpath -o build/setup/ws.exe ./cmd/ws
+          go build -trimpath -o build/setup/wsd.exe ./cmd/wsd
+          go build -trimpath -ldflags "-H windowsgui" -o build/setup/whalescale-tray.exe ./cmd/whalescale-tray
+          cp build/wintun/wintun/bin/amd64/wintun.dll build/setup/
+          cp build/wintun/wintun/LICENSE.txt build/setup/wintun-LICENSE.txt
+          sh scripts/ci/windows-installer.sh build/setup amd64 0.0.0-ci build/whalescale-setup-windows-amd64.exe
+
+  packages:
+    # The Linux packages must build, install, upgrade and uninstall: the
+    # .deb on Debian and the .rpm on Fedora. (Releases build them for amd64
+    # and arm64.) There is no systemd in these containers, so the install
+    # scripts skip the service; docs/development/real-world-test.md covers it.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Build the packages
+        env:
+          CGO_ENABLED: "0"
+          GOOS: linux
+          GOARCH: amd64
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq rpm
+          mkdir -p build/bin
+          for c in whalescale ws wsd; do
+            go build -trimpath -ldflags "-X github.com/morgn404/Tailscale/internal/version.Version=v0.0.0-ci" -o build/bin/$c ./cmd/$c
+          done
+          sh scripts/ci/linux-packages.sh v0.0.0-ci amd64 build/bin build/packages
+      - name: The .deb installs on Debian
+        run: |
+          docker run --rm -v "$PWD/build/packages:/p:ro" debian:13 sh -euxc '
+            apt-get install -y /p/whalescale-amd64.deb /p/whalescale-server-amd64.deb
+            ws version && wsd version && whalescale version
+            test -d /var/lib/whalescale && getent passwd whalescale && test -d /etc/whalescale/conf.d
+            apt-get install -y --reinstall /p/whalescale-amd64.deb
+            apt-get remove -y whalescale whalescale-server
+            test ! -e /usr/bin/ws && test ! -e /usr/bin/whalescale'
+      - name: The .rpm installs on Fedora
+        run: |
+          docker run --rm -v "$PWD/build/packages:/p:ro" fedora:42 sh -euxc '
+            rpm -i /p/whalescale-x86_64.rpm /p/whalescale-server-x86_64.rpm
+            ws version && wsd version && whalescale version
+            test -d /var/lib/whalescale && getent passwd whalescale && test -d /etc/whalescale/conf.d
+            rpm -U --replacepkgs /p/whalescale-x86_64.rpm
+            rpm -e whalescale whalescale-server
+            test ! -e /usr/bin/ws && test ! -e /usr/bin/whalescale'
+
   build:
     needs: test
     runs-on: ubuntu-latest

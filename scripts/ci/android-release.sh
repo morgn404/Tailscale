@@ -14,7 +14,7 @@ set -eu
 version=$1
 out=${2:-build-android/whalescale-android.apk}
 if [ -z "${ANDROID_KEYSTORE:-}" ] || [ -z "${WS_ANDROID_KEYSTORE_PASSWORD:-}" ]; then
-  echo "android-release: the android_keystore and android_keystore_password secrets are not set" >&2
+  echo "android-release: the ANDROID_KEYSTORE and ANDROID_KEYSTORE_PASSWORD secrets are not set" >&2
   exit 1
 fi
 key=$(mktemp)
@@ -25,8 +25,10 @@ export WS_ANDROID_KEYSTORE="$key"
 WS_ANDROID_KEYSTORE_PASSWORD=$(printf '%s' "$WS_ANDROID_KEYSTORE_PASSWORD" | tr -d '\r\n')
 export WS_ANDROID_KEYSTORE_PASSWORD
 
-sh scripts/ci/retry.sh apt-get update -qq
-sh scripts/ci/retry.sh apt-get install -y -qq unzip
+command -v unzip > /dev/null || {
+  sh scripts/ci/retry.sh apt-get update -qq
+  sh scripts/ci/retry.sh apt-get install -y -qq unzip
+}
 sh scripts/ci/android-sdk.sh
 T=${ANDROID_TOOLS:-/opt/android-tools}
 sh scripts/ci/android-keystore-check.sh "$key" "$T/jdk17/bin/keytool"
