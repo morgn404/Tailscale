@@ -9,6 +9,9 @@ type=${1:-debug}
 T=${ANDROID_TOOLS:-/opt/android-tools}
 export JAVA_HOME="$T/jdk17"
 export ANDROID_HOME="$T/sdk"
+# GitHub's runners set ANDROID_SDK_ROOT to their own SDK; Gradle refuses
+# to build when it and ANDROID_HOME differ.
+export ANDROID_SDK_ROOT="$ANDROID_HOME"
 export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.2.12479018"
 export PATH="$JAVA_HOME/bin:$PATH"
 # gomobile copies Go doc comments (with characters like →) into the Java

@@ -143,26 +143,17 @@ round, without uninstalling first.
 
 ### CI
 
-[`.woodpecker/android.yaml`](../../.woodpecker/android.yaml) builds a debug APK.
-It only runs when started by hand (**Run pipeline** in Woodpecker), because
-on the arm64 agent it takes well over an hour (below). The first run downloads the JDK, SDK and NDK
-into the `woodpecker-android` volume; later runs reuse it. Google ships the
-NDK and Gradle's `aapt2` only for x86_64 Linux, so on an arm64 agent the step
-runs an amd64 image under QEMU emulation. The agent's Docker host must have
-it registered, or the step fails at once with `exec format error` (BuildKit's
-own emulation, which builds the amd64 release image, doesn't cover normal
-steps). Use a recent QEMU: `docker run --privileged --rm tonistiigi/binfmt
---install amd64` at every boot. Ubuntu 24.04's `qemu-user-static` is too old:
-`apt-get update` fails in the build image with "No good signature" (details
-in [CI](../development/ci.md)). The build is several times slower than on
-x86_64.
+[`.github/workflows/android.yml`](../../.github/workflows/android.yml) builds
+a debug APK on every push to `main` and every pull request, and keeps it as
+the run's `whalescale-android-debug` artifact. The JDK, SDK and NDK are
+cached between runs.
 
-Releases: the `android apk` step of
-[`.woodpecker/release.yaml`](../../.woodpecker/release.yaml) builds the signed
-APK ([`scripts/ci/android-release.sh`](../../scripts/ci/android-release.sh))
+Releases: the `android` job of
+[`.github/workflows/release.yml`](../../.github/workflows/release.yml) builds
+the signed APK ([`scripts/ci/android-release.sh`](../../scripts/ci/android-release.sh))
 before the other downloads, so `checksums.txt` and its signature cover it,
 and it's published as `whalescale-android.apk`, a fixed name for the
-`releases/latest/download/` link. It needs the `android_keystore` and
-`android_keystore_password` secrets ([CI](../development/ci.md)) and the same
-amd64 emulation. Without either, the step fails, the release goes out without
-the APK, and its notes leave out the Android row.
+`releases/latest/download/` link. It needs the `ANDROID_KEYSTORE` and
+`ANDROID_KEYSTORE_PASSWORD` secrets ([CI](../development/ci.md)). Without
+them the job fails, the release goes out without the APK, and its notes
+leave out the Android row.

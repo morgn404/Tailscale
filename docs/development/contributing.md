@@ -32,7 +32,7 @@ make web                # rebuild web/dist after changing web/src (CI checks it 
 cd web && npm run dev   # console dev server, proxying to a local server on :8080
 ```
 
-CI runs on GitHub Actions (`.github/workflows/`) or on a self-hosted Woodpecker server (`.woodpecker/`, set up as in [CI on Woodpecker](ci.md), e.g. on Dokploy).
+CI runs on GitHub Actions (`.github/workflows/`, see [CI](ci.md)).
 
 Fuzz targets cover everything that parses input from the network: policies, map deltas, QUIC relay frames, disco messages, packets entering the filter, DNS queries and machine proofs. Run one with `go test ./internal/disco -run '^$' -fuzz FuzzParse`.
 

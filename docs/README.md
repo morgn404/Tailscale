@@ -41,6 +41,6 @@ New here? Start with **[Getting started](getting-started.md)**: a server, an adm
 | Page | |
 |---|---|
 | [Contributing](development/contributing.md) | Code layout, building and testing |
-| [CI on Woodpecker](development/ci.md) | The self-hosted CI and release pipelines, and their secrets |
+| [CI](development/ci.md) | The GitHub Actions checks and release workflow, and their secrets |
 | [Real-world test plan](development/real-world-test.md) | Checks to run on real machines and networks |
 | [Roadmap](../plan.md) | Phases, what's done and what's next |

@@ -1,6 +1,6 @@
 #!/bin/sh
 # Installs JDK 17 and the Android SDK and NDK the app needs into
-# $ANDROID_TOOLS (default /opt/android-tools, a cached volume in CI), if
+# $ANDROID_TOOLS (default /opt/android-tools; CI caches it), if
 # they aren't there yet. Installing accepts the Android SDK license.
 # Needs curl and unzip. Prints the environment to use, for android-build.sh.
 set -eu
