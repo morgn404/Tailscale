@@ -26,7 +26,7 @@ import (
 
 // PublicKey is the release key in minisign's format (the second line of
 // packaging/release-key.pub).
-const PublicKey = "RWQSmRjsKD4k8SWm0b0Jy6skbDSk7IcTgJxxg2M/hFQd8ZBTLJXQs3I4"
+const PublicKey = "RWQTDZ8OU3crgX88ZlDbLDwo0k+eu+ZQJMQ/DF3FsOwAoYXbEWqs6Jz5"
 
 // Key is a release signing key. Its text form (Encode) is what the
 // RELEASE_SIGNING_KEY secret holds.

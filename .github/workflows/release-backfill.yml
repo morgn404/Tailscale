@@ -1,10 +1,10 @@
 name: release-backfill
 
 # Rebuilds the GitHub release of an old tag (v0.1.8 to v0.1.16) after the
-# move to github.com/morgn404/Tailscale. Those tags sign checksums.txt with
-# the old release key, which is lost, so this runs the tag's own
-# release-archives.sh with the signing step taken out and publishes the
-# downloads unsigned. Run it by hand (Actions → release-backfill → Run
+# move to github.com/morgn404/Tailscale. Those tags' own release.yml can't
+# run here (it predates the packages minisign and rpm need), so this runs
+# the tag's release-archives.sh, signed with RELEASE_SIGNING_KEY, with what
+# it needs installed. Run it by hand (Actions → release-backfill → Run
 # workflow), one tag at a time and oldest first, so the image's 0.1 tag
 # ends on the newest one. New releases use release.yml.
 
@@ -29,22 +29,21 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
-      - name: Build archives, installers and packages (unsigned)
+      - name: Build archives, installers, packages and signed checksums
         env:
           VERSION: ${{ inputs.tag }}
+          RELEASE_SIGNING_KEY: ${{ secrets.RELEASE_SIGNING_KEY }}
         run: |
           set -eu
           sudo apt-get update -qq
-          sudo apt-get install -y -qq zip unzip nsis rpm
+          sudo apt-get install -y -qq zip unzip nsis rpm minisign
           export CI_COMMIT_SHA=$(git rev-parse HEAD)
-          # The lost key can't sign: drop the sign and verify lines.
-          sed -i -e '/internal\/release\/tool sign/d' -e '/^minisign -Vm/d' scripts/ci/release-archives.sh
           sh scripts/ci/release-archives.sh "$VERSION"
           notes=build/release-notes.md
           [ -f "$notes" ] || : > "$notes"
-          grep -v 'minisig' "$notes" > build/notes.md || true
+          cp "$notes" build/notes.md
           {
-            echo "> Rebuilt for github.com/morgn404/Tailscale. This version's built-in update and download links still point at the old, deleted account, so update to the latest release by hand. Its checksums.txt is not signed: the key it was signed with is lost."
+            echo "> Rebuilt for github.com/morgn404/Tailscale. This version's built-in update and download links still point at the old, deleted account, so update to the latest release by hand."
             echo
             cat build/notes.md
           } > build/release-notes.md
